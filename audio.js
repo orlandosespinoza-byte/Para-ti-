@@ -28,7 +28,7 @@ window.LoveAudio = (() => {
 
   function initSongElement() {
     if (songEl) return songEl;
-    songEl = new Audio("./cancion.mp3");
+    songEl = document.getElementById("bg-song") || new Audio("./cancion.mp3?v=10");
     songEl.loop = true;
     songEl.preload = "auto";
     songEl.volume = 0.78;
@@ -112,8 +112,10 @@ window.LoveAudio = (() => {
         notify();
         return true;
       })
-      .catch(() => {
-        if (el.error || el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+      .catch((err) => {
+        // Solo usar respaldo si realmente falló el archivo mp3, NO por bloqueo de autoplay móvil
+        const blockedByPolicy = err && err.name === "NotAllowedError";
+        if (!blockedByPolicy && el.error) {
           useFallbackSynth = true;
         }
         isPlaying = false;
@@ -131,9 +133,9 @@ window.LoveAudio = (() => {
       notify();
       const playPromise = el.play();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Si falla la carga del mp3, pasa al sintetizador suave
-          if (el.error || el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        playPromise.catch((err) => {
+          const blockedByPolicy = err && err.name === "NotAllowedError";
+          if (!blockedByPolicy && el.error) {
             useFallbackSynth = true;
             startFallbackSynth();
           } else {
