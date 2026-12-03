@@ -77,6 +77,7 @@
           <p id="envelope-tag" class="eyebrow"></p>
           <h1 class="cover-title">Para <span id="cover-recipient" class="script-accent"></span></h1>
           <p id="envelope-date" class="cover-date"></p>
+          <div id="autoplay-hint" class="autoplay-hint hidden">🎵 Toca cualquier parte para escuchar tu canción 🎀</div>
         </div>
 
         <div class="envelope-stage">
@@ -224,6 +225,34 @@
               <p id="ticket-detail" class="ticket-detail"></p>
             </div>
             <p id="ticket-footer" class="ticket-footer"></p>
+          </div>
+
+          <!-- La Cereza del Pastel 🍒 -->
+          <div id="cherry-card" class="cherry-card">
+            <button id="cherry-cake-btn" class="cherry-cake-btn" type="button" aria-label="Toca la cereza del pastel">
+              <svg class="cake-svg" viewBox="0 0 120 116" width="94" height="90" aria-hidden="true">
+                <!-- Destellos -->
+                <text x="12" y="28" font-size="14" fill="#F07AA6">✦</text>
+                <text x="95" y="26" font-size="14" fill="#F07AA6">✨</text>
+                <!-- Platito -->
+                <ellipse cx="60" cy="100" rx="46" ry="9" fill="#FFE2ED" stroke="#C94E7C" stroke-width="2.2"/>
+                <!-- Cuerpo del pastel -->
+                <path d="M26 62 L94 62 L88 96 Q60 103 32 96 Z" fill="#FFF7FA" stroke="#C94E7C" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Crema rosada cayendo -->
+                <path d="M24 62 Q24 46 60 46 Q96 46 96 62 Q90 73 82 65 Q74 76 66 66 Q58 77 50 66 Q42 75 34 65 Q28 72 24 62 Z" fill="#F9A8C8" stroke="#C94E7C" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Corazoncito en el pastel -->
+                <path d="M60 88 C52 82, 51 75, 56 75 C58.5 75, 60 77, 60 78 C60 77, 61.5 75, 64 75 C69 75, 68 82, 60 88 Z" fill="#EC6B99"/>
+                <!-- Tallito de la cereza -->
+                <path d="M60 32 Q66 15 76 12" fill="none" stroke="#8C4A5E" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Cereza brillante -->
+                <circle cx="60" cy="39" r="12" fill="#E6396B" stroke="#8C2244" stroke-width="2.2"/>
+                <ellipse cx="56" cy="35" rx="3.8" ry="2.2" transform="rotate(-25 56 35)" fill="#FFC7D9" opacity="0.9"/>
+              </svg>
+              <span id="cherry-prompt-text" class="cherry-prompt-text">La cereza del pastel · Toca la cerecita 🍒</span>
+            </button>
+            <div id="cherry-wish-box" class="cherry-wish-box hidden">
+              <p id="cherry-wish-text" class="cherry-wish-text"></p>
+            </div>
           </div>
 
           <p id="hug-feedback" class="hug-feedback hidden"></p>

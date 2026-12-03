@@ -30,6 +30,7 @@
     envelopeTag: document.getElementById("envelope-tag"),
     coverRecipient: document.getElementById("cover-recipient"),
     envelopeDate: document.getElementById("envelope-date"),
+    autoplayHint: document.getElementById("autoplay-hint"),
     sealHint: document.getElementById("seal-hint"),
     coverSender: document.getElementById("cover-sender"),
     letterGreeting: document.getElementById("letter-greeting"),
@@ -71,6 +72,11 @@
     ticketSender: document.getElementById("ticket-sender"),
     ticketDetail: document.getElementById("ticket-detail"),
     ticketFooter: document.getElementById("ticket-footer"),
+    cherryCard: document.getElementById("cherry-card"),
+    cherryCakeBtn: document.getElementById("cherry-cake-btn"),
+    cherryPromptText: document.getElementById("cherry-prompt-text"),
+    cherryWishBox: document.getElementById("cherry-wish-box"),
+    cherryWishText: document.getElementById("cherry-wish-text"),
     hugFeedback: document.getElementById("hug-feedback"),
     btnHugShower: document.getElementById("btn-hug-shower"),
     btnReplay: document.getElementById("btn-replay"),
@@ -128,8 +134,9 @@
 
     els.letterGreeting.textContent = config.letterGreeting || "";
     els.letterBody.innerHTML = "";
-    (config.letterParagraphs || []).forEach((pText) => {
+    (config.letterParagraphs || []).forEach((pText, idx) => {
       const p = document.createElement("p");
+      p.style.setProperty("--p-idx", String(idx));
       p.textContent = pText;
       els.letterBody.appendChild(p);
     });
@@ -165,6 +172,10 @@
     els.ticketDetail.textContent = config.ticketDetail || "";
     els.ticketFooter.textContent = config.ticketFooter || "";
     els.musicBannerTitle.textContent = config.songTitle || "Eres ese algo · Para tus ojitos hermosos";
+    els.cherryPromptText.textContent = config.cherryPrompt || "La cereza del pastel · Toca la cerecita 🍒";
+    els.cherryWishText.textContent =
+      config.cherryWishMessage ||
+      "🍒 Deseo guardado: Que nunca te falten motivos para sonreír, Wendy. — Cristian 💕";
     els.scratchSecretText.textContent =
       config.scratchSecretMessage ||
       "Sorpresa secreta: Ojalá hoy tengas un día tan lindo como tu sonrisa, Wendy 🎀 — Cristian";
@@ -211,7 +222,7 @@
     if (name === "envelope") {
       els.btnBack.classList.add("hidden");
       els.stepDots.classList.add("hidden");
-      els.musicBanner.classList.add("hidden");
+      els.musicBanner.classList.toggle("hidden", !window.LoveAudio.playing);
     } else {
       els.btnBack.classList.remove("hidden");
       els.stepDots.classList.remove("hidden");
@@ -266,6 +277,37 @@
     els.soundOff.classList.toggle("hidden", playing);
     els.musicBanner.classList.toggle("paused", !playing);
     els.musicBannerState.textContent = playing ? "Sonando" : "Pausada";
+    if (playing) {
+      els.autoplayHint.classList.add("hidden");
+      els.musicBanner.classList.remove("hidden");
+    }
+  }
+
+  function setupAutoplayMusic() {
+    window.LoveAudio.tryAutoplay().then((started) => {
+      if (started) {
+        updateSoundIcons(true);
+        return;
+      }
+      // En iPhone/Android los navegadores exigen 1 toque en pantalla para audio con volumen
+      els.autoplayHint.classList.remove("hidden");
+      const unlockOnce = (e) => {
+        // Si tocó el botón de silencio explícitamente, no forzar
+        if (e.target && els.btnSound.contains(e.target)) return;
+        if (!soundManuallyMuted && !window.LoveAudio.playing) {
+          window.LoveAudio.startAmbient();
+        }
+        cleanupUnlock();
+      };
+      const cleanupUnlock = () => {
+        ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) =>
+          document.removeEventListener(ev, unlockOnce, true)
+        );
+      };
+      ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) =>
+        document.addEventListener(ev, unlockOnce, { capture: true, passive: true })
+      );
+    });
   }
 
   // --- Extras interactivos: Tarjeta Raspa y Descubre, Polaroid tap y Lluvia de abrazos ---
@@ -371,6 +413,15 @@
     burstPetals(42);
     if (navigator.vibrate) navigator.vibrate([15, 25, 15]);
     window.LoveAudio.playCardTap();
+  }
+
+  function handleCherryTap() {
+    els.cherryCard.classList.add("opened");
+    els.cherryWishBox.classList.remove("hidden");
+    els.cherryPromptText.textContent = "¡Deseo guardado con cereza y cariño! 🍒✨";
+    burstPetals(58);
+    if (navigator.vibrate) navigator.vibrate([20, 35, 20]);
+    window.LoveAudio.playCelebration();
   }
 
   const sentChoices = { yes: false, no: false };
@@ -737,6 +788,7 @@
     els.btnNo.addEventListener("click", handleNoTap);
     els.btnYes.addEventListener("click", handleYesTap);
     els.btnHugShower.addEventListener("click", handleHugShower);
+    els.cherryCakeBtn.addEventListener("click", handleCherryTap);
     els.polaroidCard.addEventListener("click", handlePolaroidTap);
     els.polaroidCard.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -786,6 +838,7 @@
   renderConfig();
   bindEvents();
   setupPWA();
+  setupAutoplayMusic();
   resizeCanvas();
   animateCanvas();
 

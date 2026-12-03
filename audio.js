@@ -100,6 +100,28 @@ window.LoveAudio = (() => {
     return true;
   }
 
+  function tryAutoplay() {
+    if (isPlaying) return Promise.resolve(true);
+    const el = initSongElement();
+    if (!el || useFallbackSynth) return Promise.resolve(false);
+
+    return el
+      .play()
+      .then(() => {
+        isPlaying = true;
+        notify();
+        return true;
+      })
+      .catch(() => {
+        if (el.error || el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          useFallbackSynth = true;
+        }
+        isPlaying = false;
+        notify();
+        return false;
+      });
+  }
+
   function startAmbient() {
     if (isPlaying) return true;
     const el = initSongElement();
@@ -168,6 +190,7 @@ window.LoveAudio = (() => {
   }
 
   return {
+    tryAutoplay,
     toggleAmbient,
     startAmbient,
     stopAmbient,

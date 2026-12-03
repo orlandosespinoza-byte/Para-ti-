@@ -68,6 +68,9 @@ window.LOVE_APP_CONFIG = {
     "✨ Recordatorio express: vales muchísimo, Wendy 🌸",
     "🎀 Que nada te quite lo linda ni esa vibra tan tuya ✨"
   ],
+  cherryPrompt: "La cereza del pastel · Toca la cerecita 🍒",
+  cherryWishMessage:
+    "🍒 Deseo guardado: Que nunca te falten motivos para sonreír, Wendy… y ojalá poquito a poquito me dejes ser uno de ellos. — Cristian 💕",
 
   // Cierre con los dos botones
   questionPreTitle: "Antes de cerrar este sobre...",
