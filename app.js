@@ -646,17 +646,6 @@
     window.addEventListener("resize", resizeCanvas);
   }
 
-  function hydrateKittyImages() {
-    const assets = window.KITTY_IMAGES || {};
-    document.querySelectorAll("img[data-kitty]").forEach((img) => {
-      const key = img.dataset.kitty;
-      if (assets[key]) {
-        img.src = assets[key];
-      }
-    });
-  }
-
-  hydrateKittyImages();
   renderConfig();
   bindEvents();
   setupPWA();

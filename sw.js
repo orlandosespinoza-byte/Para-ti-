@@ -1,10 +1,9 @@
-const CACHE_NAME = "detalle-wendy-v6";
+const CACHE_NAME = "detalle-wendy-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./config.js",
-  "./kitty-assets.js",
   "./audio.js",
   "./app.js",
   "./manifest.webmanifest"
