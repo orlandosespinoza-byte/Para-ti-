@@ -51,7 +51,23 @@ window.LOVE_APP_CONFIG = {
   // Ilustración kawaii Hello Kitty (sin foto)
   memoryTitle: "Tan dulce como tú",
   photoUrl: "",
-  photoCaption: "Un pequeño detalle rosa para alguien que vale muchísimo 🎀🌸",
+  photoCaption: "Toca a Kitty para un mensajito bonito 🎀🌸",
+  kittyTapMessages: [
+    "🎀 Kitty dice: hoy te ves súper linda, Wendy ✨",
+    "🌸 Recordatorio: tus ojitos hermosos son un 100/10 💕",
+    "🍓 Ojalá hoy te pasen puras cosas tan bonitas como tú ✨",
+    "💌 Alguien por aquí sonríe cada vez que platica contigo 🎀"
+  ],
+
+  // Música & Tarjeta Raspa-y-Descubre (Extras interactivos)
+  songTitle: "Eres ese algo · Para tus ojitos hermosos",
+  scratchPrompt: "Raspa aquí con tu dedo ✨",
+  scratchSecretMessage: "Sorpresa secreta: «Ay, pero qué chulos ojitos, corazón…» Ojalá hoy tengas un día tan lindo como tu sonrisa, Wendy 🎀 — Cristian",
+  hugMessages: [
+    "🫂 ¡Abrazo rosado entregado con muchísimo cariño! 💕",
+    "✨ Recordatorio express: vales muchísimo, Wendy 🌸",
+    "🎀 Que nada te quite lo linda ni esa vibra tan tuya ✨"
+  ],
 
   // Cierre con los dos botones
   questionPreTitle: "Antes de cerrar este sobre...",

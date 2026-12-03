@@ -16,6 +16,9 @@
     soundOn: document.getElementById("sound-icon-on"),
     btnCustomize: document.getElementById("btn-customize"),
     stepDots: document.getElementById("step-dots"),
+    musicBanner: document.getElementById("music-banner"),
+    musicBannerTitle: document.getElementById("music-banner-title"),
+    musicBannerState: document.getElementById("music-banner-state"),
 
     screens: {
       envelope: document.getElementById("screen-envelope"),
@@ -44,10 +47,14 @@
     reasonPills: document.getElementById("reason-pills"),
     btnPrevReason: document.getElementById("btn-prev-reason"),
     btnNextReason: document.getElementById("btn-next-reason"),
+    polaroidCard: document.getElementById("polaroid-card"),
     polaroidPlaceholder: document.getElementById("polaroid-placeholder"),
     memoryTitleBadge: document.getElementById("memory-title-badge"),
     polaroidImg: document.getElementById("polaroid-img"),
     polaroidCaption: document.getElementById("polaroid-caption"),
+    scratchBox: document.getElementById("scratch-box"),
+    scratchCanvas: document.getElementById("scratch-canvas"),
+    scratchSecretText: document.getElementById("scratch-secret-text"),
     btnToQuestion: document.getElementById("btn-to-question"),
 
     questionAskView: document.getElementById("question-ask-view"),
@@ -64,6 +71,8 @@
     ticketSender: document.getElementById("ticket-sender"),
     ticketDetail: document.getElementById("ticket-detail"),
     ticketFooter: document.getElementById("ticket-footer"),
+    hugFeedback: document.getElementById("hug-feedback"),
+    btnHugShower: document.getElementById("btn-hug-shower"),
     btnReplay: document.getElementById("btn-replay"),
 
     installModal: document.getElementById("install-modal"),
@@ -155,6 +164,10 @@
     els.ticketSender.textContent = config.senderName || "";
     els.ticketDetail.textContent = config.ticketDetail || "";
     els.ticketFooter.textContent = config.ticketFooter || "";
+    els.musicBannerTitle.textContent = config.songTitle || "Eres ese algo · Para tus ojitos hermosos";
+    els.scratchSecretText.textContent =
+      config.scratchSecretMessage ||
+      "Sorpresa secreta: Ojalá hoy tengas un día tan lindo como tu sonrisa, Wendy 🎀 — Cristian";
 
     const params = new URLSearchParams(window.location.search);
     const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
@@ -198,13 +211,18 @@
     if (name === "envelope") {
       els.btnBack.classList.add("hidden");
       els.stepDots.classList.add("hidden");
+      els.musicBanner.classList.add("hidden");
     } else {
       els.btnBack.classList.remove("hidden");
       els.stepDots.classList.remove("hidden");
+      els.musicBanner.classList.remove("hidden");
       const activeIdx = stepMap[name] || 1;
       els.stepDots.querySelectorAll(".dot").forEach((d) => {
         d.classList.toggle("active", Number(d.dataset.step) === activeIdx);
       });
+    }
+    if (name === "reasons") {
+      window.requestAnimationFrame(initScratchCard);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -246,6 +264,113 @@
   function updateSoundIcons(playing) {
     els.soundOn.classList.toggle("hidden", !playing);
     els.soundOff.classList.toggle("hidden", playing);
+    els.musicBanner.classList.toggle("paused", !playing);
+    els.musicBannerState.textContent = playing ? "Sonando" : "Pausada";
+  }
+
+  // --- Extras interactivos: Tarjeta Raspa y Descubre, Polaroid tap y Lluvia de abrazos ---
+  let scratchReady = false;
+  let scratchRevealed = false;
+  function initScratchCard() {
+    if (scratchReady || scratchRevealed) return;
+    const box = els.scratchBox;
+    const sc = els.scratchCanvas;
+    if (!box || !sc) return;
+
+    const rect = box.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+    scratchReady = true;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sc.width = Math.round(rect.width * dpr);
+    sc.height = Math.round(rect.height * dpr);
+    const sctx = sc.getContext("2d");
+    sctx.scale(dpr, dpr);
+
+    // Capa rosa pastel brillante para raspar
+    const grad = sctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, "#ffd4e5");
+    grad.addColorStop(0.5, "#f7a8c6");
+    grad.addColorStop(1, "#fbc2d7");
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Puntos de brillo suaves
+    sctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+    for (let i = 0; i < 28; i += 1) {
+      sctx.beginPath();
+      sctx.arc(Math.random() * rect.width, Math.random() * rect.height, 1.5 + Math.random() * 2, 0, Math.PI * 2);
+      sctx.fill();
+    }
+
+    sctx.fillStyle = "#8a2d52";
+    sctx.font = "700 14px Quicksand, sans-serif";
+    sctx.textAlign = "center";
+    sctx.textBaseline = "middle";
+    sctx.fillText(config.scratchPrompt || "Raspa aquí con tu dedo ✨", rect.width / 2, rect.height / 2);
+
+    let scratching = false;
+    let strokes = 0;
+
+    const scratchAt = (clientX, clientY) => {
+      if (scratchRevealed) return;
+      const b = sc.getBoundingClientRect();
+      const x = clientX - b.left;
+      const y = clientY - b.top;
+      sctx.globalCompositeOperation = "destination-out";
+      sctx.beginPath();
+      sctx.arc(x, y, 22, 0, Math.PI * 2);
+      sctx.fill();
+
+      strokes += 1;
+      if (strokes % 8 === 0) {
+        const imgData = sctx.getImageData(0, 0, sc.width, sc.height).data;
+        let cleared = 0;
+        const step = 16;
+        for (let i = 3; i < imgData.length; i += 4 * step) {
+          if (imgData[i] < 128) cleared += 1;
+        }
+        const totalSampled = Math.ceil(imgData.length / (4 * step));
+        if (cleared / totalSampled > 0.42) {
+          scratchRevealed = true;
+          box.classList.add("revealed");
+          burstPetals(32);
+          window.LoveAudio.playCelebration();
+        }
+      }
+    };
+
+    sc.addEventListener("pointerdown", (e) => {
+      scratching = true;
+      sc.setPointerCapture?.(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+    sc.addEventListener("pointermove", (e) => {
+      if (scratching) scratchAt(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointerup", () => {
+      scratching = false;
+    });
+  }
+
+  let kittyTapIdx = 0;
+  function handlePolaroidTap() {
+    const msgs = config.kittyTapMessages || ["🎀 Kitty dice: hoy te ves súper linda, Wendy ✨"];
+    els.polaroidCaption.textContent = msgs[kittyTapIdx % msgs.length];
+    kittyTapIdx += 1;
+    burstPetals(16);
+    window.LoveAudio.playCardTap();
+  }
+
+  let hugIdx = 0;
+  function handleHugShower() {
+    const msgs = config.hugMessages || ["🫂 ¡Abrazo rosado entregado con todo cariño! 💕"];
+    els.hugFeedback.textContent = msgs[hugIdx % msgs.length];
+    els.hugFeedback.classList.remove("hidden");
+    hugIdx += 1;
+    burstPetals(42);
+    if (navigator.vibrate) navigator.vibrate([15, 25, 15]);
+    window.LoveAudio.playCardTap();
   }
 
   const sentChoices = { yes: false, no: false };
@@ -611,21 +736,33 @@
 
     els.btnNo.addEventListener("click", handleNoTap);
     els.btnYes.addEventListener("click", handleYesTap);
+    els.btnHugShower.addEventListener("click", handleHugShower);
+    els.polaroidCard.addEventListener("click", handlePolaroidTap);
+    els.polaroidCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handlePolaroidTap();
+      }
+    });
     els.btnReplay.addEventListener("click", () => {
       els.questionYesView.classList.add("hidden");
       els.questionAskView.classList.remove("hidden");
       els.btnNo.style.transform = "";
       els.playfulFeedback.classList.add("hidden");
+      els.hugFeedback.classList.add("hidden");
       noTapCount = 0;
       els.envelopeBox.classList.remove("opening");
       goToScreen("envelope");
     });
 
-    els.btnSound.addEventListener("click", () => {
+    const toggleSound = () => {
       const playing = window.LoveAudio.toggleAmbient();
       soundManuallyMuted = !playing;
       updateSoundIcons(playing);
-    });
+    };
+    els.btnSound.addEventListener("click", toggleSound);
+    els.musicBanner.addEventListener("click", toggleSound);
+    window.LoveAudio.onStateChange(updateSoundIcons);
 
     els.closeInstallModal.addEventListener("click", () => els.installModal.classList.add("hidden"));
     els.confirmInstallModal.addEventListener("click", () => els.installModal.classList.add("hidden"));

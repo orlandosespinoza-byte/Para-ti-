@@ -1140,3 +1140,168 @@ body {
   object-fit: contain;
   border-radius: 16px;
 }
+
+/* Reproductor kawaii discreto */
+.music-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin: 6px 0 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(244, 157, 187, 0.55);
+  box-shadow: 0 6px 18px rgba(201, 78, 124, 0.1);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  transition: transform 0.2s ease;
+}
+
+.music-banner:active {
+  transform: scale(0.98);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.eq-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--pink-deep);
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bars i:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.2s;
+}
+
+.eq-bars i:nth-child(3) {
+  height: 8px;
+  animation-delay: 0.4s;
+}
+
+.music-banner.paused .eq-bars i {
+  animation: none;
+  height: 4px;
+  opacity: 0.45;
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+
+.music-banner-title {
+  flex: 1;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-banner-state {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  background: var(--pink-cream);
+  padding: 3px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.polaroid-card {
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.polaroid-card:active {
+  transform: rotate(0deg) scale(0.98);
+}
+
+/* Tarjetita Raspa y Descubre */
+.scratch-box {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px dashed rgba(236, 124, 166, 0.7);
+  background: linear-gradient(145deg, #ffffff 0%, #fff0f6 100%);
+  box-shadow: var(--shadow-card);
+  user-select: none;
+}
+
+.scratch-secret {
+  padding: 16px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  gap: 6px;
+}
+
+.scratch-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pink-deep);
+  background: var(--pink-cream);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.scratch-secret-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.45s ease;
+}
+
+.scratch-box.revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hug-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(244, 157, 187, 0.6);
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  animation: fadeSlideUp 0.3s ease forwards;
+}
