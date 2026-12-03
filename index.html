@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Para Wendy 🎀</title>
+  <meta name="description" content="Un detalle rosado hecho especialmente para Wendy." />
+  <meta name="theme-color" content="#FFF5F8" />
+
+  <!-- PWA & iOS Home Screen Support -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Para Wendy" />
+
+  <!-- Google Fonts: Tierno, Cremoso y Elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Lienzo ambiental de pétalos rosados y destellos -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenedor principal centrado tipo móvil -->
+  <div class="app-shell">
+    <!-- Barra superior discreta -->
+    <header class="top-bar">
+      <button id="btn-back" class="icon-pill hidden" type="button" aria-label="Volver">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Atrás</span>
+      </button>
+
+      <div class="top-actions">
+        <button id="btn-install" class="icon-pill pink-pill hidden" type="button" title="Guardar en tu teléfono">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span>Instalar</span>
+        </button>
+        <button id="btn-sound" class="icon-pill" type="button" aria-label="Activar o pausar música suave" title="Música suave">
+          <svg id="sound-icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22" opacity="0.5"/></svg>
+          <svg id="sound-icon-on" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button id="btn-customize" class="icon-pill subtle-pill" type="button" aria-label="Personalizar detalle" title="Editar textos y correo">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Editar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Indicador de progreso -->
+    <div id="step-dots" class="step-dots hidden" aria-hidden="true">
+      <span class="dot active" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+    </div>
+
+    <main class="stage-viewport">
+      <!-- PANTALLA 1: EL SOBRE ROSA SELLADO CON MOÑITO -->
+      <section id="screen-envelope" class="screen active" aria-label="Sobre rosado especial">
+        <div class="envelope-intro">
+          <p id="envelope-tag" class="eyebrow"></p>
+          <h1 class="cover-title">Para <span id="cover-recipient" class="script-accent"></span></h1>
+          <p id="envelope-date" class="cover-date"></p>
+        </div>
+
+        <div class="envelope-stage">
+          <div id="envelope-box" class="envelope" role="button" tabindex="0" aria-label="Tocar el moñito rosa para abrir la carta">
+            <div class="envelope-letter-peek">
+              <div class="peek-bow">🎀</div>
+              <div class="peek-line"></div>
+              <div class="peek-line short"></div>
+            </div>
+            <div class="envelope-back"></div>
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-front-bottom"></div>
+            <div class="envelope-flap"></div>
+
+            <!-- Sello rosa kawaii con moñito -->
+            <div id="wax-seal" class="wax-seal">
+              <div class="wax-seal-inner">
+                <svg viewBox="0 0 64 44" width="38" height="28" aria-hidden="true">
+                  <path d="M30 22 C20 8, 5 9, 6 22 C7 34, 21 35, 30 24 Z" fill="#FFF7FA" stroke="#B84B73" stroke-width="2.2"/>
+                  <path d="M34 22 C44 8, 59 9, 58 22 C57 34, 43 35, 34 24 Z" fill="#FFF7FA" stroke="#B84B73" stroke-width="2.2"/>
+                  <circle cx="32" cy="22" r="7" fill="#FFD1E1" stroke="#B84B73" stroke-width="2.2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p id="seal-hint" class="seal-hint"></p>
+        </div>
+
+        <footer class="cover-footer">
+          <span>De: <strong id="cover-sender"></strong></span>
+        </footer>
+      </section>
+
+      <!-- PANTALLA 2: LA CARTA -->
+      <section id="screen-letter" class="screen" aria-label="Carta para Wendy">
+        <article class="letter-paper">
+          <div class="paper-ornament" aria-hidden="true">
+            <!-- Mini moñito kawaii -->
+            <svg viewBox="0 0 64 38" width="42" height="25">
+              <path d="M30 19 C20 6, 6 7, 7 19 C8 30, 21 31, 30 21 Z" fill="#F9B4CD" stroke="#B84B73" stroke-width="2"/>
+              <path d="M34 19 C44 6, 58 7, 57 19 C56 30, 43 31, 34 21 Z" fill="#F9B4CD" stroke="#B84B73" stroke-width="2"/>
+              <circle cx="32" cy="19" r="6" fill="#FFE3EE" stroke="#B84B73" stroke-width="2"/>
+            </svg>
+          </div>
+          <h2 id="letter-greeting" class="letter-greeting"></h2>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-signature-block">
+            <p id="letter-closing" class="letter-closing"></p>
+            <p id="letter-sender" class="letter-sender-script"></p>
+          </div>
+        </article>
+
+        <div class="stage-cta">
+          <button id="btn-to-reasons" class="primary-btn" type="button">
+            <span>Hay más cositas para ti</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA 3: RAZONES & POLAROID HELLO KITTY -->
+      <section id="screen-reasons" class="screen" aria-label="Cositas que me encantan de ti">
+        <div class="section-header">
+          <h2 id="reasons-title" class="section-title"></h2>
+          <p id="reasons-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div class="reasons-deck-wrap">
+          <div id="reason-card" class="reason-card" role="button" tabindex="0" aria-label="Siguiente tarjetita">
+            <div class="reason-card-badge" id="reason-counter">1 / 5</div>
+            <div class="reason-ornament">🎀</div>
+            <h3 id="reason-label" class="reason-label"></h3>
+            <p id="reason-text" class="reason-text"></p>
+            <div class="reason-tap-hint">Toca o desliza para ver la siguiente</div>
+          </div>
+
+          <div class="deck-controls">
+            <button id="btn-prev-reason" class="circle-nav" type="button" aria-label="Anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div id="reason-pills" class="reason-pills"></div>
+            <button id="btn-next-reason" class="circle-nav" type="button" aria-label="Siguiente">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Polaroid estilo Hello Kitty -->
+        <div class="polaroid-card">
+          <div id="polaroid-frame" class="polaroid-photo-wrap">
+            <div id="polaroid-placeholder" class="polaroid-placeholder">
+              <!-- Ilustración Hello Kitty kawaii en SVG -->
+              <svg class="kitty-svg" viewBox="0 0 200 155" width="168" height="130" aria-label="Ilustración tierna estilo Hello Kitty rosada">
+                <!-- Destellos pastel -->
+                <text x="20" y="34" font-size="16" fill="#F08BB2">✦</text>
+                <text x="166" y="32" font-size="14" fill="#F08BB2">🌸</text>
+                <text x="168" y="132" font-size="14" fill="#F08BB2">🍓</text>
+                <text x="22" y="130" font-size="15" fill="#F4A5C4">♥</text>
+
+                <!-- Orejitas -->
+                <path d="M55 62 L48 22 L84 42 Z" fill="#FFFFFF" stroke="#7A4459" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M145 62 L152 22 L116 42 Z" fill="#FFFFFF" stroke="#7A4459" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M59 54 L55 32 L76 44 Z" fill="#FFD9E7"/>
+
+                <!-- Carita ovalada -->
+                <ellipse cx="100" cy="84" rx="56" ry="43" fill="#FFFFFF" stroke="#7A4459" stroke-width="3.2"/>
+
+                <!-- Chapitas rosadas -->
+                <ellipse cx="66" cy="94" rx="10" ry="6" fill="#FFC4DA" opacity="0.9"/>
+                <ellipse cx="134" cy="94" rx="10" ry="6" fill="#FFC4DA" opacity="0.9"/>
+
+                <!-- Ojitos tiernos -->
+                <ellipse cx="75" cy="83" rx="4.6" ry="6.2" fill="#4A2736"/>
+                <ellipse cx="125" cy="83" rx="4.6" ry="6.2" fill="#4A2736"/>
+                <circle cx="73.6" cy="80.8" r="1.4" fill="#FFFFFF"/>
+                <circle cx="123.6" cy="80.8" r="1.4" fill="#FFFFFF"/>
+
+                <!-- Naricita dorada -->
+                <ellipse cx="100" cy="91" rx="5.5" ry="3.8" fill="#FFD76A" stroke="#7A4459" stroke-width="2.2"/>
+
+                <!-- Bigotitos -->
+                <line x1="34" y1="78" x2="54" y2="82" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="32" y1="89" x2="53" y2="89" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="35" y1="100" x2="55" y2="96" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
+
+                <line x1="166" y1="78" x2="146" y2="82" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="168" y1="89" x2="147" y2="89" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="165" y1="100" x2="145" y2="96" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Moñito rosado icónico -->
+                <g transform="translate(132, 43) rotate(14)">
+                  <path d="M-2 0 C-14 -15, -28 -11, -24 3 C-21 15, -10 13, -2 4 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.8"/>
+                  <path d="M2 0 C14 -15, 28 -11, 24 3 C21 15, 10 13, 2 4 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.8"/>
+                  <circle cx="0" cy="2" r="7.5" fill="#FFB5D0" stroke="#7A4459" stroke-width="2.8"/>
+                </g>
+              </svg>
+              <span id="memory-title-badge"></span>
+            </div>
+            <img id="polaroid-img" class="polaroid-img hidden" alt="Recuerdo especial" />
+          </div>
+          <p id="polaroid-caption" class="polaroid-caption"></p>
+        </div>
+
+        <div class="stage-cta">
+          <button id="btn-to-question" class="primary-btn" type="button">
+            <span>Última cosita</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA 4: PREGUNTA FINAL & ENVÍO AL CORREO -->
+      <section id="screen-question" class="screen" aria-label="Cierre del detalle">
+        <!-- Estado A: Los dos botones -->
+        <div id="question-ask-view" class="question-card">
+          <div class="pink-ring-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 44" width="38" height="28">
+              <path d="M30 22 C20 8, 5 9, 6 22 C7 34, 21 35, 30 24 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.4"/>
+              <path d="M34 22 C44 8, 59 9, 58 22 C57 34, 43 35, 34 24 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.4"/>
+              <circle cx="32" cy="22" r="7" fill="#FFD1E1" stroke="#7A4459" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <p id="question-pretitle" class="eyebrow"></p>
+          <h2 id="question-title" class="question-title"></h2>
+          <p id="question-subtitle" class="question-subtitle"></p>
+
+          <p id="playful-feedback" class="playful-feedback hidden"></p>
+
+          <div class="question-actions">
+            <button id="btn-yes" class="primary-btn yes-btn" type="button"></button>
+            <button id="btn-no" class="secondary-btn no-btn" type="button"></button>
+          </div>
+        </div>
+
+        <!-- Estado B: Celebración (notificación silenciosa en segundo plano) -->
+        <div id="question-yes-view" class="ticket-view hidden">
+          <div class="pink-keepsake">
+            <div class="ticket-notch left"></div>
+            <div class="ticket-notch right"></div>
+            <div class="ticket-header">
+              <span class="ticket-badge">🎀 DETALLE PARA WENDY 🎀</span>
+              <h2 id="ticket-title" class="ticket-title"></h2>
+              <p id="ticket-subtitle" class="ticket-subtitle"></p>
+            </div>
+            <div class="ticket-divider"></div>
+            <div class="ticket-body">
+              <p class="ticket-names">Para <span id="ticket-recipient"></span> · De <span id="ticket-sender"></span></p>
+              <p id="ticket-detail" class="ticket-detail"></p>
+            </div>
+            <p id="ticket-footer" class="ticket-footer"></p>
+          </div>
+
+          <div class="ticket-actions">
+            <button id="btn-replay" class="primary-btn" type="button">Volver a abrir el sobre 🎀</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal guía de instalación en iOS / Android -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <button id="close-install-modal" class="modal-close" type="button" aria-label="Cerrar">×</button>
+      <h3 id="install-modal-title" class="modal-title">Guardar en tu teléfono 🎀</h3>
+      <p id="install-instructions" class="modal-desc"></p>
+      <button id="confirm-install-modal" class="primary-btn full-w" type="button">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Studio Personalizador -->
+  <div id="customizer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customizer-title">
+    <div class="modal-card modal-tall">
+      <div class="modal-header-row">
+        <div>
+          <h3 id="customizer-title" class="modal-title">Personalizar detalle 🎀</h3>
+          <p class="modal-sub">Ajusta tu nombre, tu correo, los textos y descarga tu config.js para GitHub.</p>
+        </div>
+        <button id="close-customizer" class="modal-close" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <form id="customizer-form" class="customizer-form">
+        <div class="field-row">
+          <label>Para (su nombre)
+            <input type="text" name="recipientName" required />
+          </label>
+          <label>De (tu nombre o apodo)
+            <input type="text" name="senderName" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label>Tu correo electrónico
+            <input type="email" name="contactEmail" placeholder="tucorreo@gmail.com" />
+          </label>
+          <label>Formspree URL (opcional)
+            <input type="url" name="formspreeEndpoint" placeholder="https://formspree.io/f/..." />
+          </label>
+        </div>
+
+        <label>Frase debajo de su nombre en el sobre
+          <input type="text" name="envelopeDate" />
+        </label>
+
+        <label>Saludo de la carta
+          <input type="text" name="letterGreeting" />
+        </label>
+
+        <label>Texto de la carta (separa párrafos con una línea en blanco)
+          <textarea name="letterText" rows="5"></textarea>
+        </label>
+
+        <label>5 tarjetitas que te encantan (una por línea: Título | Descripción)
+          <textarea name="reasonsText" rows="5"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label>URL de foto opcional (vacío = Hello Kitty)
+            <input type="url" name="photoUrl" placeholder="Vacío para ilustración Kitty" />
+          </label>
+          <label>O subir foto desde tu equipo
+            <input type="file" id="photo-file-input" accept="image/*" />
+          </label>
+        </div>
+
+        <label>Frase debajo de la ilustración / foto
+          <input type="text" name="photoCaption" />
+        </label>
+
+        <label>Pregunta final
+          <input type="text" name="questionTitle" />
+        </label>
+
+        <label>Mensaje final en la tarjeta rosada
+          <input type="text" name="ticketDetail" />
+        </label>
+
+        <div class="customizer-actions">
+          <button type="submit" class="primary-btn full-w">Aplicar cambios en la vista</button>
+          <div class="field-row">
+            <button type="button" id="btn-copy-link" class="secondary-btn">Copiar enlace</button>
+            <button type="button" id="btn-download-config" class="secondary-btn">Descargar config.js</button>
+          </div>
+          <p id="customizer-status" class="customizer-status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
