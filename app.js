@@ -288,7 +288,7 @@
       body: JSON.stringify({
         _subject: subject,
         _captcha: "false",
-        para: config.senderName || "Orlando",
+        para: config.senderName || "Cristian",
         de: config.recipientName || "Wendy",
         eleccion: choiceLabel,
         mensaje: detailMessage,

@@ -6,7 +6,7 @@ window.LOVE_APP_CONFIG = {
 
   // Nombres
   recipientName: "Wendy",
-  senderName: "Orlando",
+  senderName: "Cristian",
 
   // Portada del sobre
   envelopeTag: "Un detallito especial · Solo para ti 🎀",

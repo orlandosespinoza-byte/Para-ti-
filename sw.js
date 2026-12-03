@@ -1,4 +1,4 @@
-const CACHE_NAME = "detalle-wendy-v4";
+const CACHE_NAME = "detalle-wendy-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,11 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/favicon.png"
+  "./icons/favicon.png",
+  "./images/kitty-heart.jpg",
+  "./images/kitty-roses.jpg",
+  "./images/kitty-wink.jpg",
+  "./images/kitty-bunny.jpg"
 ];
 
 self.addEventListener("install", (event) => {

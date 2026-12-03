@@ -62,6 +62,9 @@
       <!-- PANTALLA 1: EL SOBRE ROSA SELLADO CON MOÑITO -->
       <section id="screen-envelope" class="screen active" aria-label="Sobre rosado especial">
         <div class="envelope-intro">
+          <div class="kitty-cover-sticker">
+            <img src="./images/kitty-wink.jpg" alt="Hello Kitty rosada guiñando el ojo" />
+          </div>
           <p id="envelope-tag" class="eyebrow"></p>
           <h1 class="cover-title">Para <span id="cover-recipient" class="script-accent"></span></h1>
           <p id="envelope-date" class="cover-date"></p>
@@ -102,13 +105,8 @@
       <!-- PANTALLA 2: LA CARTA -->
       <section id="screen-letter" class="screen" aria-label="Carta para Wendy">
         <article class="letter-paper">
-          <div class="paper-ornament" aria-hidden="true">
-            <!-- Mini moñito kawaii -->
-            <svg viewBox="0 0 64 38" width="42" height="25">
-              <path d="M30 19 C20 6, 6 7, 7 19 C8 30, 21 31, 30 21 Z" fill="#F9B4CD" stroke="#B84B73" stroke-width="2"/>
-              <path d="M34 19 C44 6, 58 7, 57 19 C56 30, 43 31, 34 21 Z" fill="#F9B4CD" stroke="#B84B73" stroke-width="2"/>
-              <circle cx="32" cy="19" r="6" fill="#FFE3EE" stroke="#B84B73" stroke-width="2"/>
-            </svg>
+          <div class="paper-ornament">
+            <img class="kitty-letter-sticker" src="./images/kitty-bunny.jpg" alt="Conejita tierna con moño rosado" />
           </div>
           <h2 id="letter-greeting" class="letter-greeting"></h2>
           <div id="letter-body" class="letter-body"></div>
@@ -157,51 +155,7 @@
         <div class="polaroid-card">
           <div id="polaroid-frame" class="polaroid-photo-wrap">
             <div id="polaroid-placeholder" class="polaroid-placeholder">
-              <!-- Ilustración Hello Kitty kawaii en SVG -->
-              <svg class="kitty-svg" viewBox="0 0 200 155" width="168" height="130" aria-label="Ilustración tierna estilo Hello Kitty rosada">
-                <!-- Destellos pastel -->
-                <text x="20" y="34" font-size="16" fill="#F08BB2">✦</text>
-                <text x="166" y="32" font-size="14" fill="#F08BB2">🌸</text>
-                <text x="168" y="132" font-size="14" fill="#F08BB2">🍓</text>
-                <text x="22" y="130" font-size="15" fill="#F4A5C4">♥</text>
-
-                <!-- Orejitas -->
-                <path d="M55 62 L48 22 L84 42 Z" fill="#FFFFFF" stroke="#7A4459" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M145 62 L152 22 L116 42 Z" fill="#FFFFFF" stroke="#7A4459" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M59 54 L55 32 L76 44 Z" fill="#FFD9E7"/>
-
-                <!-- Carita ovalada -->
-                <ellipse cx="100" cy="84" rx="56" ry="43" fill="#FFFFFF" stroke="#7A4459" stroke-width="3.2"/>
-
-                <!-- Chapitas rosadas -->
-                <ellipse cx="66" cy="94" rx="10" ry="6" fill="#FFC4DA" opacity="0.9"/>
-                <ellipse cx="134" cy="94" rx="10" ry="6" fill="#FFC4DA" opacity="0.9"/>
-
-                <!-- Ojitos tiernos -->
-                <ellipse cx="75" cy="83" rx="4.6" ry="6.2" fill="#4A2736"/>
-                <ellipse cx="125" cy="83" rx="4.6" ry="6.2" fill="#4A2736"/>
-                <circle cx="73.6" cy="80.8" r="1.4" fill="#FFFFFF"/>
-                <circle cx="123.6" cy="80.8" r="1.4" fill="#FFFFFF"/>
-
-                <!-- Naricita dorada -->
-                <ellipse cx="100" cy="91" rx="5.5" ry="3.8" fill="#FFD76A" stroke="#7A4459" stroke-width="2.2"/>
-
-                <!-- Bigotitos -->
-                <line x1="34" y1="78" x2="54" y2="82" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="32" y1="89" x2="53" y2="89" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="35" y1="100" x2="55" y2="96" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
-
-                <line x1="166" y1="78" x2="146" y2="82" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="168" y1="89" x2="147" y2="89" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="165" y1="100" x2="145" y2="96" stroke="#7A4459" stroke-width="2.5" stroke-linecap="round"/>
-
-                <!-- Moñito rosado icónico -->
-                <g transform="translate(132, 43) rotate(14)">
-                  <path d="M-2 0 C-14 -15, -28 -11, -24 3 C-21 15, -10 13, -2 4 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.8"/>
-                  <path d="M2 0 C14 -15, 28 -11, 24 3 C21 15, 10 13, 2 4 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.8"/>
-                  <circle cx="0" cy="2" r="7.5" fill="#FFB5D0" stroke="#7A4459" stroke-width="2.8"/>
-                </g>
-              </svg>
+              <img class="kitty-polaroid-art" src="./images/kitty-heart.jpg" alt="Hello Kitty en traje de osito rosado abrazando un corazón" />
               <span id="memory-title-badge"></span>
             </div>
             <img id="polaroid-img" class="polaroid-img hidden" alt="Recuerdo especial" />
@@ -221,12 +175,8 @@
       <section id="screen-question" class="screen" aria-label="Cierre del detalle">
         <!-- Estado A: Los dos botones -->
         <div id="question-ask-view" class="question-card">
-          <div class="pink-ring-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 44" width="38" height="28">
-              <path d="M30 22 C20 8, 5 9, 6 22 C7 34, 21 35, 30 24 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.4"/>
-              <path d="M34 22 C44 8, 59 9, 58 22 C57 34, 43 35, 34 24 Z" fill="#F47FA8" stroke="#7A4459" stroke-width="2.4"/>
-              <circle cx="32" cy="22" r="7" fill="#FFD1E1" stroke="#7A4459" stroke-width="2.4"/>
-            </svg>
+          <div class="kitty-question-sticker">
+            <img src="./images/kitty-roses.jpg" alt="Hello Kitty con traje y ramo de rosas" />
           </div>
           <p id="question-pretitle" class="eyebrow"></p>
           <h2 id="question-title" class="question-title"></h2>
