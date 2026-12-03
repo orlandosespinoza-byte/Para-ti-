@@ -63,7 +63,7 @@
       <section id="screen-envelope" class="screen active" aria-label="Sobre rosado especial">
         <div class="envelope-intro">
           <div class="kitty-cover-sticker">
-            <img src="./images/kitty-wink.jpg" alt="Hello Kitty rosada guiñando el ojo" />
+            <img data-kitty="wink" src="./images/kitty-wink.jpg" alt="Hello Kitty rosada guiñando el ojo" />
           </div>
           <p id="envelope-tag" class="eyebrow"></p>
           <h1 class="cover-title">Para <span id="cover-recipient" class="script-accent"></span></h1>
@@ -106,7 +106,7 @@
       <section id="screen-letter" class="screen" aria-label="Carta para Wendy">
         <article class="letter-paper">
           <div class="paper-ornament">
-            <img class="kitty-letter-sticker" src="./images/kitty-bunny.jpg" alt="Conejita tierna con moño rosado" />
+            <img class="kitty-letter-sticker" data-kitty="bunny" src="./images/kitty-bunny.jpg" alt="Conejita tierna con moño rosado" />
           </div>
           <h2 id="letter-greeting" class="letter-greeting"></h2>
           <div id="letter-body" class="letter-body"></div>
@@ -155,7 +155,7 @@
         <div class="polaroid-card">
           <div id="polaroid-frame" class="polaroid-photo-wrap">
             <div id="polaroid-placeholder" class="polaroid-placeholder">
-              <img class="kitty-polaroid-art" src="./images/kitty-heart.jpg" alt="Hello Kitty en traje de osito rosado abrazando un corazón" />
+              <img class="kitty-polaroid-art" data-kitty="heart" src="./images/kitty-heart.jpg" alt="Hello Kitty en traje de osito rosado abrazando un corazón" />
               <span id="memory-title-badge"></span>
             </div>
             <img id="polaroid-img" class="polaroid-img hidden" alt="Recuerdo especial" />
@@ -176,7 +176,7 @@
         <!-- Estado A: Los dos botones -->
         <div id="question-ask-view" class="question-card">
           <div class="kitty-question-sticker">
-            <img src="./images/kitty-roses.jpg" alt="Hello Kitty con traje y ramo de rosas" />
+            <img data-kitty="roses" src="./images/kitty-roses.jpg" alt="Hello Kitty con traje y ramo de rosas" />
           </div>
           <p id="question-pretitle" class="eyebrow"></p>
           <h2 id="question-title" class="question-title"></h2>
@@ -306,6 +306,7 @@
   </div>
 
   <script src="./config.js"></script>
+  <script src="./kitty-assets.js"></script>
   <script src="./audio.js"></script>
   <script src="./app.js"></script>
 </body>
